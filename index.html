@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our First Love Anniversary ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  height:100vh;
+  background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+  overflow:hidden;
+  color:#fff;
+}
+
+/* GLASS */
+.glass{
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+  border-radius:26px;
+}
+
+/* COMMON */
+.hidden{
+  opacity:0;
+  transform:translateY(20px);
+  pointer-events:none;
+  transition:1s ease;
+}
+.show{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.title{
+  font-size:42px;
+  background:linear-gradient(90deg,#ff9a9e,#fad0c4);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-align:center;
+}
+
+/* BUTTON */
+button{
+  padding:14px 38px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  background:linear-gradient(90deg,#ff758c,#ff7eb3);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(255,120,160,.7);
+}
+
+/* SECTIONS */
+section{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+/* COUNTDOWN */
+#count{
+  font-size:120px;
+  font-weight:600;
+  background:linear-gradient(90deg,#fbc2eb,#a6c1ee);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* CANVAS */
+canvas{position:absolute;inset:0}
+
+/* ANNIVERSARY TEXT */
+#anniversaryText{
+  font-size:44px;
+  text-align:center;
+  opacity:0;
+  transform:scale(.6);
+  transition:2s ease;
+}
+
+/* HER MOMENTS */
+#herMoments{
+  display:none;
+  gap:40px;
+}
+.her-card{
+  width:80%;
+  max-width:900px;
+  padding:40px;
+  display:flex;
+  align-items:center;
+  gap:40px;
+}
+.her-image{
+  width:40%;
+  overflow:hidden;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(255,150,200,.35);
+}
+.her-image img{
+  width:100%;
+  transform:scale(1.1);
+  transition:3s ease;
+}
+.her-image.reveal img{transform:scale(1)}
+.her-text{
+  width:60%;
+  font-size:26px;
+  line-height:1.5;
+  background:linear-gradient(90deg,#ffd1dc,#fff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* MEMORIES */
+.memory{
+  width:80%;
+  max-width:900px;
+  padding:50px;
+  text-align:center;
+}
+.memory p{
+  font-size:30px;
+  line-height:1.5;
+}
+
+/* HEART FLOAT */
+.heart{
+  position:absolute;
+  bottom:-40px;
+  animation:float 8s linear forwards;
+}
+@keyframes float{
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .title{font-size:32px}
+  .her-card{flex-direction:column;text-align:center}
+  .her-image,.her-text{width:100%}
+  .memory p{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="assets/music/love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- COUNTDOWN -->
+<section id="countdown">
+  <div class="glass" style="padding:60px 80px">
+    <h1 class="title">Our First Love Anniversary ❤️</h1>
+    <div id="count">3</div>
+    <button id="startBtn" class="hidden">Begin Our Story 💕</button>
+  </div>
+</section>
+
+<!-- PARTY -->
+<section id="party" style="display:none">
+  <canvas id="fireworks"></canvas>
+  <div class="glass" style="padding:50px 70px;text-align:center;z-index:2">
+    <h1 class="title">The Day Love Found Us ✨</h1>
+    <p>One moment… one smile… and my world changed forever.</p>
+    <button id="continueBtn" class="hidden">Continue →</button>
+  </div>
+</section>
+
+<!-- ANNIVERSARY -->
+<section id="anniversary" style="display:none">
+  <div id="anniversaryText" class="title">
+    Happy First Love Anniversary ❤️<br>
+    You are my beginning.
+  </div>
+  <button id="nextHer" class="hidden" style="margin-top:40px">
+    See What You Mean To Me →
+  </button>
+</section>
+
+<!-- HER MOMENTS -->
+<section id="herMoments">
+  <div class="glass her-card">
+    <div class="her-image">
+      <img src="assets/images/her1.jpg">
+    </div>
+    <p class="her-text">
+      The first time I saw you,<br>
+      my heart felt calm… like it finally knew where it belonged.
+    </p>
+  </div>
+
+  <div class="glass her-card">
+    <div class="her-image">
+      <img src="assets/images/her2.jpg">
+    </div>
+    <p class="her-text">
+      With you, love feels gentle, safe, and real.<br>
+      I don’t want perfection — I want *you*.
+    </p>
+  </div>
+
+  <button id="toMemories" class="hidden">
+    Continue Our Journey →
+  </button>
+</section>
+
+<!-- MEMORIES -->
+<section id="memoryPage" style="display:none">
+  <div class="glass memory">
+    <p id="memoryText"></p>
+  </div>
+  <button id="nextMemory" class="hidden" style="margin-top:40px">
+    Next →
+  </button>
+</section>
+
+<!-- END -->
+<section id="end" style="display:none">
+  <div class="glass" style="padding:60px 80px;text-align:center">
+    <h1 class="title">Forever Started With You ❤️</h1>
+    <p style="font-size:26px">My first love. My always.</p>
+  </div>
+</section>
+
+<script>
+const countEl=document.getElementById("count");
+const startBtn=document.getElementById("startBtn");
+const continueBtn=document.getElementById("continueBtn");
+const nextHer=document.getElementById("nextHer");
+const toMemories=document.getElementById("toMemories");
+const nextMemory=document.getElementById("nextMemory");
+const anniversaryText=document.getElementById("anniversaryText");
+const music=document.getElementById("music");
+
+const memories=[
+  "Loving you taught me what happiness truly feels like.",
+  "Every day with you feels like a gift I never want to lose.",
+  "No matter where life takes us, my heart chooses you.",
+  "This is only the beginning — forever is waiting."
+];
+
+let count=3, index=0;
+
+// COUNTDOWN
+setTimeout(()=>{
+  const i=setInterval(()=>{
+    count--;
+    countEl.textContent=count;
+    if(count===0){
+      clearInterval(i);
+      countEl.style.opacity=0;
+      setTimeout(()=>startBtn.classList.add("show"),1200);
+    }
+  },1200);
+},2000);
+
+startBtn.onclick=()=>{
+  music.play().catch(()=>{});
+  countdown.style.display="none";
+  party.style.display="flex";
+  fireworks();
+  setTimeout(()=>continueBtn.classList.add("show"),2500);
+};
+
+continueBtn.onclick=()=>{
+  party.style.display="none";
+  anniversary.style.display="flex";
+  setTimeout(()=>{
+    anniversaryText.style.opacity=1;
+    anniversaryText.style.transform="scale(1)";
+  },500);
+  setTimeout(()=>nextHer.classList.add("show"),3000);
+};
+
+nextHer.onclick=()=>{
+  anniversary.style.display="none";
+  herMoments.style.display="flex";
+  setTimeout(()=>{
+    document.querySelectorAll(".her-image").forEach(el=>el.classList.add("reveal"));
+  },500);
+  setTimeout(()=>toMemories.classList.add("show"),3500);
+};
+
+toMemories.onclick=()=>{
+  herMoments.style.display="none";
+  memoryPage.style.display="flex";
+  showMemory();
+};
+
+function showMemory(){
+  memoryText.textContent=memories[index];
+  nextMemory.classList.remove("show");
+  setTimeout(()=>nextMemory.classList.add("show"),2500);
+}
+
+nextMemory.onclick=()=>{
+  index++;
+  if(index<memories.length) showMemory();
+  else{
+    memoryPage.style.display="none";
+    end.style.display="flex";
+  }
+};
+
+// FIREWORKS
+function fireworks(){
+  const c=document.getElementById("fireworks");
+  const ctx=c.getContext("2d");
+  c.width=innerWidth;c.height=innerHeight;
+  let p=[];
+  setInterval(()=>{
+    let x=Math.random()*c.width,y=Math.random()*c.height/2;
+    for(let i=0;i<60;i++)
+      p.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:80});
+  },700);
+  (function a(){
+    ctx.clearRect(0,0,c.width,c.height);
+    p.forEach((e,i)=>{
+      e.x+=e.vx;e.y+=e.vy;e.l--;
+      ctx.fillStyle=`rgba(255,150,200,${e.l/80})`;
+      ctx.fillRect(e.x,e.y,2,2);
+      if(e.l<=0)p.splice(i,1);
+    });
+    requestAnimationFrame(a);
+  })();
+}
+</script>
+
+</body>
+</html>
