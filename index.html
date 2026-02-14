@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our First Love Anniversary ❤️</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  margin:0;
   font-family:'Poppins',sans-serif;
   height:100vh;
   background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
@@ -19,17 +19,17 @@ body{
 
 /* GLASS */
 .glass{
-  background:rgba(255,255,255,.12);
-  backdrop-filter:blur(22px);
-  border:1px solid rgba(255,255,255,.25);
-  box-shadow:0 30px 80px rgba(0,0,0,.45);
-  border-radius:26px;
+  background:rgba(255,255,255,.14);
+  backdrop-filter:blur(26px);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 25px 70px rgba(0,0,0,.45);
+  border-radius:28px;
 }
 
 /* COMMON */
 .hidden{
   opacity:0;
-  transform:translateY(20px);
+  transform:translateY(24px);
   pointer-events:none;
   transition:1s ease;
 }
@@ -38,24 +38,26 @@ body{
   transform:translateY(0);
   pointer-events:auto;
 }
+
 .title{
-  font-size:42px;
-  background:linear-gradient(90deg,#ff9a9e,#fad0c4);
+  font-size:30px;
+  text-align:center;
+  line-height:1.3;
+  background:linear-gradient(90deg,#ffb3c6,#ffe0e9);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
-  text-align:center;
 }
 
 /* BUTTON */
 button{
-  padding:14px 38px;
+  padding:14px 34px;
   border:none;
-  border-radius:30px;
+  border-radius:999px;
   font-size:16px;
-  background:linear-gradient(90deg,#ff758c,#ff7eb3);
+  background:linear-gradient(90deg,#ff6f91,#ff9a9e);
   color:white;
   cursor:pointer;
-  box-shadow:0 0 30px rgba(255,120,160,.7);
+  box-shadow:0 0 26px rgba(255,140,180,.65);
 }
 
 /* SECTIONS */
@@ -66,12 +68,14 @@ section{
   justify-content:center;
   align-items:center;
   flex-direction:column;
+  padding:24px;
 }
 
 /* COUNTDOWN */
 #count{
-  font-size:120px;
+  font-size:96px;
   font-weight:600;
+  margin:20px 0;
   background:linear-gradient(90deg,#fbc2eb,#a6c1ee);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -80,44 +84,45 @@ section{
 /* CANVAS */
 canvas{position:absolute;inset:0}
 
-/* ANNIVERSARY TEXT */
+/* ANNIVERSARY */
 #anniversaryText{
-  font-size:44px;
+  font-size:32px;
   text-align:center;
   opacity:0;
-  transform:scale(.6);
+  transform:scale(.7);
   transition:2s ease;
 }
 
 /* HER MOMENTS */
 #herMoments{
   display:none;
-  gap:40px;
+  gap:28px;
 }
 .her-card{
-  width:80%;
-  max-width:900px;
-  padding:40px;
+  width:100%;
+  max-width:520px;
+  padding:24px;
   display:flex;
-  align-items:center;
-  gap:40px;
+  flex-direction:column;
+  gap:18px;
 }
 .her-image{
-  width:40%;
+  width:100%;
   overflow:hidden;
-  border-radius:20px;
-  box-shadow:0 0 40px rgba(255,150,200,.35);
+  border-radius:22px;
+  box-shadow:0 0 36px rgba(255,160,200,.4);
 }
 .her-image img{
   width:100%;
-  transform:scale(1.1);
+  display:block;
+  transform:scale(1.12);
   transition:3s ease;
 }
 .her-image.reveal img{transform:scale(1)}
 .her-text{
-  width:60%;
-  font-size:26px;
-  line-height:1.5;
+  font-size:20px;
+  line-height:1.55;
+  text-align:center;
   background:linear-gradient(90deg,#ffd1dc,#fff);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -125,46 +130,46 @@ canvas{position:absolute;inset:0}
 
 /* MEMORIES */
 .memory{
-  width:80%;
-  max-width:900px;
-  padding:50px;
+  width:100%;
+  max-width:520px;
+  padding:28px;
   text-align:center;
 }
 .memory p{
-  font-size:30px;
-  line-height:1.5;
+  font-size:22px;
+  line-height:1.55;
 }
 
-/* HEART FLOAT */
-.heart{
-  position:absolute;
-  bottom:-40px;
-  animation:float 8s linear forwards;
-}
-@keyframes float{
-  to{transform:translateY(-120vh);opacity:0}
+/* END */
+.end-text{
+  font-size:20px;
+  margin-top:12px;
 }
 
-/* MOBILE */
-@media(max-width:768px){
-  .title{font-size:32px}
-  .her-card{flex-direction:column;text-align:center}
-  .her-image,.her-text{width:100%}
-  .memory p{font-size:22px}
+/* DESKTOP ENHANCEMENT */
+@media(min-width:900px){
+  .title{font-size:42px}
+  #anniversaryText{font-size:44px}
+  .her-card{
+    flex-direction:row;
+    align-items:center;
+    max-width:900px;
+    padding:40px;
+  }
+  .her-text{text-align:left;font-size:26px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- MUSIC -->
 <audio id="music" loop>
   <source src="assets/music/love.mp3" type="audio/mpeg">
 </audio>
 
 <!-- COUNTDOWN -->
 <section id="countdown">
-  <div class="glass" style="padding:60px 80px">
+  <div class="glass" style="padding:40px 28px;max-width:520px;width:100%;text-align:center">
     <h1 class="title">Our First Love Anniversary ❤️</h1>
     <div id="count">3</div>
     <button id="startBtn" class="hidden">Begin Our Story 💕</button>
@@ -174,10 +179,12 @@ canvas{position:absolute;inset:0}
 <!-- PARTY -->
 <section id="party" style="display:none">
   <canvas id="fireworks"></canvas>
-  <div class="glass" style="padding:50px 70px;text-align:center;z-index:2">
+  <div class="glass" style="padding:32px;max-width:520px;width:100%;text-align:center;z-index:2">
     <h1 class="title">The Day Love Found Us ✨</h1>
-    <p>One moment… one smile… and my world changed forever.</p>
-    <button id="continueBtn" class="hidden">Continue →</button>
+    <p style="margin-top:12px;font-size:16px">
+      One smile… one moment… and everything changed.
+    </p>
+    <button id="continueBtn" class="hidden" style="margin-top:20px">Continue →</button>
   </div>
 </section>
 
@@ -187,7 +194,7 @@ canvas{position:absolute;inset:0}
     Happy First Love Anniversary ❤️<br>
     You are my beginning.
   </div>
-  <button id="nextHer" class="hidden" style="margin-top:40px">
+  <button id="nextHer" class="hidden" style="margin-top:26px">
     See What You Mean To Me →
   </button>
 </section>
@@ -200,7 +207,7 @@ canvas{position:absolute;inset:0}
     </div>
     <p class="her-text">
       The first time I saw you,<br>
-      my heart felt calm… like it finally knew where it belonged.
+      my heart felt calm — like it finally knew home.
     </p>
   </div>
 
@@ -209,7 +216,7 @@ canvas{position:absolute;inset:0}
       <img src="assets/images/her2.jpg">
     </div>
     <p class="her-text">
-      With you, love feels gentle, safe, and real.<br>
+      With you, love feels gentle and safe.<br>
       I don’t want perfection — I want *you*.
     </p>
   </div>
@@ -224,43 +231,36 @@ canvas{position:absolute;inset:0}
   <div class="glass memory">
     <p id="memoryText"></p>
   </div>
-  <button id="nextMemory" class="hidden" style="margin-top:40px">
+  <button id="nextMemory" class="hidden" style="margin-top:24px">
     Next →
   </button>
 </section>
 
 <!-- END -->
 <section id="end" style="display:none">
-  <div class="glass" style="padding:60px 80px;text-align:center">
+  <div class="glass" style="padding:40px 28px;max-width:520px;text-align:center">
     <h1 class="title">Forever Started With You ❤️</h1>
-    <p style="font-size:26px">My first love. My always.</p>
+    <p class="end-text">My first love. My always.</p>
   </div>
 </section>
 
 <script>
-const countEl=document.getElementById("count");
-const startBtn=document.getElementById("startBtn");
-const continueBtn=document.getElementById("continueBtn");
-const nextHer=document.getElementById("nextHer");
-const toMemories=document.getElementById("toMemories");
-const nextMemory=document.getElementById("nextMemory");
-const anniversaryText=document.getElementById("anniversaryText");
+const countEl=count;
+const startBtn=startBtnEl=startBtn;
 const music=document.getElementById("music");
 
 const memories=[
-  "Loving you taught me what happiness truly feels like.",
-  "Every day with you feels like a gift I never want to lose.",
-  "No matter where life takes us, my heart chooses you.",
+  "Loving you taught me what peace truly feels like.",
+  "Every moment with you feels warm and real.",
+  "No matter what life brings, my heart chooses you.",
   "This is only the beginning — forever is waiting."
 ];
 
-let count=3, index=0;
+let count=3,index=0;
 
-// COUNTDOWN
 setTimeout(()=>{
   const i=setInterval(()=>{
-    count--;
-    countEl.textContent=count;
+    countEl.textContent=--count;
     if(count===0){
       clearInterval(i);
       countEl.style.opacity=0;
@@ -274,7 +274,7 @@ startBtn.onclick=()=>{
   countdown.style.display="none";
   party.style.display="flex";
   fireworks();
-  setTimeout(()=>continueBtn.classList.add("show"),2500);
+  setTimeout(()=>continueBtn.classList.add("show"),2000);
 };
 
 continueBtn.onclick=()=>{
@@ -284,16 +284,16 @@ continueBtn.onclick=()=>{
     anniversaryText.style.opacity=1;
     anniversaryText.style.transform="scale(1)";
   },500);
-  setTimeout(()=>nextHer.classList.add("show"),3000);
+  setTimeout(()=>nextHer.classList.add("show"),2800);
 };
 
 nextHer.onclick=()=>{
   anniversary.style.display="none";
   herMoments.style.display="flex";
   setTimeout(()=>{
-    document.querySelectorAll(".her-image").forEach(el=>el.classList.add("reveal"));
+    document.querySelectorAll(".her-image").forEach(e=>e.classList.add("reveal"));
   },500);
-  setTimeout(()=>toMemories.classList.add("show"),3500);
+  setTimeout(()=>toMemories.classList.add("show"),3000);
 };
 
 toMemories.onclick=()=>{
@@ -305,12 +305,11 @@ toMemories.onclick=()=>{
 function showMemory(){
   memoryText.textContent=memories[index];
   nextMemory.classList.remove("show");
-  setTimeout(()=>nextMemory.classList.add("show"),2500);
+  setTimeout(()=>nextMemory.classList.add("show"),2000);
 }
 
 nextMemory.onclick=()=>{
-  index++;
-  if(index<memories.length) showMemory();
+  if(++index<memories.length) showMemory();
   else{
     memoryPage.style.display="none";
     end.style.display="flex";
@@ -319,20 +318,20 @@ nextMemory.onclick=()=>{
 
 // FIREWORKS
 function fireworks(){
-  const c=document.getElementById("fireworks");
+  const c=fireworksCanvas=document.getElementById("fireworks");
   const ctx=c.getContext("2d");
   c.width=innerWidth;c.height=innerHeight;
   let p=[];
   setInterval(()=>{
     let x=Math.random()*c.width,y=Math.random()*c.height/2;
-    for(let i=0;i<60;i++)
-      p.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:80});
-  },700);
+    for(let i=0;i<50;i++)
+      p.push({x,y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,l:70});
+  },800);
   (function a(){
     ctx.clearRect(0,0,c.width,c.height);
     p.forEach((e,i)=>{
       e.x+=e.vx;e.y+=e.vy;e.l--;
-      ctx.fillStyle=`rgba(255,150,200,${e.l/80})`;
+      ctx.fillStyle=`rgba(255,160,200,${e.l/70})`;
       ctx.fillRect(e.x,e.y,2,2);
       if(e.l<=0)p.splice(i,1);
     });
